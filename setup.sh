@@ -73,4 +73,5 @@ fi
 
 # Run Python application
 echo "Running network-ui.py..."
-python3 app.py
+#python3 app.py
+nohup gunicorn --bind 127.0.0.1:5000 app:app > gunicorn.log 2>&1 &
