@@ -27,14 +27,20 @@ def register():
 
     df = pd.read_excel(PLAYERS_EXCEL)
 
-    # Duplicate check
+    # Check if jersey number already taken
     if jersey.isdigit() and int(jersey) in df["Jersey Number"].values:
         return render_template("index.html", message=f"Jersey number {jersey} already taken!")
 
+    # Check if player name already registered
+    if name.lower() in df["Name"].str.lower().values:
+        return render_template("index.html", message=f"Player '{name}' is already registered!")
+
+    # Add new player
     df.loc[len(df.index)] = [name, int(jersey), size]
     df.to_excel(PLAYERS_EXCEL, index=False)
 
     return render_template("success.html", name=name, jersey=jersey)
+
 
 
 @app.route("/players")
