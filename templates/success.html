@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="alert alert-success">
+    Registered successfully! Jersey {{ jersey }} has been assigned to {{ name }}.
+</div>
+
+<a class="btn btn-primary" href="{{ url_for('players') }}">View Players</a>
+<a class="btn btn-secondary" href="{{ url_for('index') }}">Register Another</a>
+{% endblock %}
