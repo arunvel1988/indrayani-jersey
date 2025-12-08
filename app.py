@@ -6,7 +6,7 @@ app = Flask(__name__)
 app.secret_key = "CHANGE_THIS_SECRET_KEY"
 
 PLAYERS_EXCEL = "players.xlsx"
-ADMIN_PASSWORD = "admin123"  # Change this!
+ADMIN_PASSWORD = "Football123@#"  # Change this!
 
 # Create Excel if not exists
 if not os.path.exists(PLAYERS_EXCEL):
