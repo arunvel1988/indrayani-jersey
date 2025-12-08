@@ -32,7 +32,7 @@ def register():
 
     return render_template("success.html", name=name, jersey=jersey)
 
-@app.route("/export_url")
+@app.route("/export")
 def export():
     if not session.get("is_admin"):
         return redirect(url_for("login"))
