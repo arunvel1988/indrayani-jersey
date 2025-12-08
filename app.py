@@ -31,8 +31,8 @@ def register():
     if jersey.isdigit() and int(jersey) in df["Jersey Number"].values:
         return render_template("index.html", message=f"Jersey number {jersey} already taken!")
 
-    # Check if player name already registered
-    if name.lower() in df["Name"].str.lower().values:
+    # Check if full player name already registered (case-insensitive)
+    if df["Name"].str.strip().str.lower().eq(name.lower()).any():
         return render_template("index.html", message=f"Player '{name}' is already registered!")
 
     # Add new player
