@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Register Player</h5>
+      <form method="post" action="{{ url_for('register') }}" id="regForm">
+        <div class="mb-3">
+          <label class="form-label">Player Name</label>
+          <input name="name" required class="form-control">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Jersey Number</label>
+          <input name="jersey_number" id="jersey_number" type="number" min="0" required class="form-control">
+          <div id="jerseyFeedback" class="form-text text-danger" style="display:none;"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Size</label>
+          <select name="size" class="form-select" required>
+            <option value="">Choose size</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+          </select>
+        </div>
+        <button class="btn btn-primary">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const jerseyInput = document.getElementById('jersey_number');
+    const feedback = document.getElementById('jerseyFeedback');
+    let lastChecked = '';
+    jerseyInput.addEventListener('input', function(){
+      const v = this.value;
+      if(!v) { feedback.style.display='none'; return; }
+      if(v === lastChecked) return;
+      lastChecked = v;
+      fetch('/check_jersey/' + encodeURIComponent(v))
+        .then(r => r.json())
+        .then(j => {
+          if(j.taken){
+            feedback.textContent = 'Jersey number is already taken.';
+            feedback.style.display = 'block';
+          } else {
+            feedback.style.display = 'none';
+          }
+        });
+    });
+  </script>
+{% endblock %}
